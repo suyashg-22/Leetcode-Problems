@@ -1,12 +1,12 @@
 class Solution {
 public:
     int maxFrequency(vector<int>& nums, int k) {
-        int n = nums.size();
-        int ans =-1;
+        int n =nums.size();
+        sort(nums.begin(),nums.end());
         int l=0;
         int r=0;
+        int maxi=-1;
         long long sum=0;
-        sort(nums.begin(),nums.end());
         while(r<n){
             sum+=nums[r];
             int x = nums[r];
@@ -14,9 +14,9 @@ public:
                 sum-=nums[l];
                 l++;
             }
-            ans=max(ans,r-l+1);
+            maxi=max(maxi,r-l+1);
             r++;
         }
-        return ans;
+        return maxi;
     }
 };
