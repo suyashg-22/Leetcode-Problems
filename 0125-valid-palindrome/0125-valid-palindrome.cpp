@@ -1,20 +1,18 @@
 class Solution {
 public:
     bool isPalindrome(string s) {
-        if(s.size()==1) return true;
-
-        int a=0;
-        int b= s.size()-1;
-        while(a<b){
-            if(!isalnum(s[a])) a++;
-            else if(!isalnum(s[b])) b--;
-            else{
-                if(tolower(s[a]) != tolower(s[b])){
-                    return false;
-                }
-                a++;
-                b--;
+        int n =s.size();
+        int l=0;
+        int r=n-1;
+        while(l<r){
+            while(l<n && !isalnum(s[l]))l++;
+            while(r>=0 && !isalnum(s[r]))r--;
+            if(l<r){
+                if(tolower(s[l])!=tolower(s[r]))return false;
+                l++;
+                r--;
             }
+            else break;
         }
         return true;
     }
