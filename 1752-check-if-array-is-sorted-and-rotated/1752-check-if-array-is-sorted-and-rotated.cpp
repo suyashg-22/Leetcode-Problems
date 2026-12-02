@@ -1,14 +1,12 @@
 class Solution {
 public:
     bool check(vector<int>& nums) {
-        int n = nums.size();
-        int cnt=0;
-        for(int i=0;i<n;i++){
-            int nxt = (i+1>=n)?nums[0]:nums[i+1];
-            int cur = nums[i];
-            if(cur>nxt)cnt++;
+        int n= nums.size();
+        int ans=0;
+        if(nums[n-1]>nums[0])ans++;
+        for(int i=1;i<n;i++){
+            if(nums[i-1]>nums[i])ans++;
         }
-        if(cnt<=1)return true;
-        return false;
+        return (ans<=1);
     }
 };
