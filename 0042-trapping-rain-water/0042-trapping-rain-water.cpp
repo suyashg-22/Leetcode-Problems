@@ -16,7 +16,7 @@ public:
         for(int i=0;i<n;i++){
             int lmax=pmax[i];
             int rmax=smax[i];
-            if(height[i]<lmax && height[i]<rmax) ans+=min(lmax,rmax)-height[i];
+            ans+=min(lmax,rmax)-height[i];
         }
         return ans;
     }
