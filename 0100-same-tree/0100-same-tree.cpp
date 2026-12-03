@@ -11,17 +11,17 @@
  */
 class Solution {
 public:
-    bool dfs(TreeNode* node1,TreeNode* node2){
-        if(!node1 && !node2)return true;
-        else if(node1 && !node2)return false;
-        else if(!node1 && node2)return false;
+    bool rec(TreeNode* p,TreeNode* q){
+        if(!p && !q)return true;
+        if(!p || !q) return false;
 
-        if(node1->val!=node2->val)return false;
-        bool l = dfs(node1->left,node2->left);
-        bool r = dfs(node1->right,node2->right);
-        return (l&r);
+        bool l = rec(p->left,q->left);
+        bool r = rec(p->right,q->right);
+        if(p->val != q->val)return false;
+        if(l && r)return true;
+        return false;
     }
     bool isSameTree(TreeNode* p, TreeNode* q) {
-        return dfs(p,q);
+        return rec(p,q);
     }
 };
