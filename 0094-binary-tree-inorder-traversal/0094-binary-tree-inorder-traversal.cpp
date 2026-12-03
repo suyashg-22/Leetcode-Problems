@@ -11,31 +11,16 @@
  */
 class Solution {
 public:
+    void rec(TreeNode* node,vector<int>&ans){
+        if(!node)return;
+        rec(node->left,ans);
+        ans.push_back(node->val);
+        rec(node->right,ans);
+        return;
+    }
     vector<int> inorderTraversal(TreeNode* root) {
         vector<int>ans;
-        if(!root)return ans;
-        TreeNode* cur = root;
-        while(cur){
-            if(!cur->left){
-                ans.push_back(cur->val);
-                cur=cur->right;
-            }
-            else{
-                TreeNode* prev= cur->left;
-                while(prev->right && prev->right!=cur){
-                    prev=prev->right;
-                }
-                if(prev->right==cur){
-                    prev->right=NULL;
-                    ans.push_back(cur->val);
-                    cur=cur->right;
-                }
-                else{
-                    prev->right=cur;
-                    cur=cur->left;
-                }
-            }
-        }
+        rec(root,ans);
         return ans;
     }
 };
