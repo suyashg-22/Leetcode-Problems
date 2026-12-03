@@ -3,13 +3,11 @@ public:
     int removeDuplicates(vector<int>& nums) {
         int n = nums.size();
         int l=0;
-        int r=1;
+        int r=0;
         while(r<n){
-            int x = nums[r];
-            int y = nums[l];
-            if(x>y){
+            if(nums[l]!=nums[r]){
                 l++;
-                nums[l]=x;
+                swap(nums[l],nums[r]);
             }
             r++;
         }
